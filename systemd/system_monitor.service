@@ -1,0 +1,16 @@
+[Unit]
+Description=System Monitor Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/system_monitor --nogui
+Restart=always
+RestartSec=2
+User=jesse
+
+StandardOutput=append:/var/log/system_monitor.log
+StandardError=append:/var/log/system_monitor.log
+
+[Install]
+WantedBy=multi-user.target
